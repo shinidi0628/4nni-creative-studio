@@ -44,12 +44,12 @@ function microPhone(p,i){
  /* Video note: <video> with the real cover as poster. Add p.video (mp4 path)
     to a microPosts entry and it plays inline; without a file the poster
     cover + play badge show. */
- const url=p.id?'https://www.xiaohongshu.com/explore/'+p.id:'https://www.xiaohongshu.com/user/profile/67a58111000000000e01ee96';
+ const url='https://www.xiaohongshu.com/user/profile/67a58111000000000e01ee96';
  const slide='<a class="phone-slide phone-video scope-cover" target="_blank" rel="noopener" href="'+url+'" aria-label="'+title+'"><img src="'+p.img+'" alt="'+title+'" loading="lazy"><span class="play-badge" aria-hidden="true">▶</span><span class="watch-hint">'+tr('在小红书观看','Watch on Xiaohongshu')+' ↗</span></a>';
  return '<article class="phone-item"><div class="phone"><div class="phone-screen">'+phoneBar(tr('广告显微镜','Ad Microscope'))+
  '<div class="phone-media"><div class="phone-carousel phone-carousel-single" aria-label="'+title+'">'+slide+'</div></div>'+phoneDots(1)+
  '<div class="phone-actions">'+(p.likes?'<span>♡ '+p.likes+'</span>':'')+'<span>'+tr('视频笔记','Video')+'</span><span class="phone-share">↗</span></div>'+
- '</div></div><div class="phone-label"><p><span>0'+(i+1)+'</span> '+tr('小红书 · 个人作业账号','Xiaohongshu · Coursework account')+'</p><h3>'+title+'</h3><small>'+tr('角色：人设定位 · 简介 · 文案 · 拍摄剪辑','Role: persona · bio · copy · shoot & edit')+' · '+note+'</small><a target="_blank" rel="noopener" href="'+(p.id?'https://www.xiaohongshu.com/explore/'+p.id:'https://www.xiaohongshu.com/user/profile/67a58111000000000e01ee96')+'">'+tr('查看原文','Read the post')+' ↗</a></div>'+plaque('02-B·0'+(i+1),tr('广告显微镜','Ad Microscope'),tr('视频笔记 · 2026','Video note · 2026'))+'</article>';
+ '</div></div><div class="phone-label"><p><span>0'+(i+1)+'</span> '+tr('小红书 · 个人作业账号','Xiaohongshu · Coursework account')+'</p><h3>'+title+'</h3><small>'+tr('角色：人设定位 · 简介 · 文案 · 拍摄剪辑','Role: persona · bio · copy · shoot & edit')+' · '+note+'</small><a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/user/profile/67a58111000000000e01ee96">'+tr('查看原文','Read the post')+' ↗</a></div>'+plaque('02-B·0'+(i+1),tr('广告显微镜','Ad Microscope'),tr('视频笔记 · 2026','Video note · 2026'))+'</article>';
 }
 function wechatPhone(p,i){
  const title=tr(p.title,p.en),note=tr(p.note,p.noteEn);
