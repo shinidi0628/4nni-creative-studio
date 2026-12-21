@@ -1,0 +1,420 @@
+/* Becane Paris-inspired gallery system: mist white, near-black type, colour only from images. */
+:root{
+  --bg:#F4F4F1; --ink:#141414; --grey:#8B8B86; --panel:rgba(255,255,255,.86);
+  --line:#E4E4E0; --micro:11px;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+body:has(#shell){background:var(--bg)!important;color:var(--ink)}
+#shell{inset:0;border-radius:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 var(--sans);letter-spacing:0}
+#shell:before{display:none}
+#shell a,#shell button{color:var(--ink)}
+.micro{font-size:var(--micro);letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin:0}
+
+/* nav: white block, micro text links, no pills */
+.bar{padding:14px 18px;align-items:flex-start}
+#shell .menu{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:10px 14px;gap:16px;flex-wrap:wrap}
+#shell .menu .logo{font:800 18px/1 var(--sans);letter-spacing:.02em;font-style:normal;text-transform:uppercase}
+#shell .menu a{padding:6px 2px;font-size:var(--micro);letter-spacing:.16em;text-transform:uppercase;min-height:40px;align-items:center}
+#shell .menu a sup{color:var(--grey)}
+#shell .menu a.on,#shell .menu a:hover{background:none;text-decoration:underline;text-underline-offset:5px}
+.tools{gap:8px}
+.tools time,#shell #lang,.available{background:var(--panel);border:1px solid var(--line);border-radius:0;
+  font-size:var(--micro);letter-spacing:.14em;text-transform:uppercase;min-height:40px}
+#shell .black{background:var(--ink)!important;color:#fff!important;border-radius:0;
+  font-size:var(--micro);letter-spacing:.14em;text-transform:uppercase;min-height:40px;padding:0 16px}
+.foot{background:var(--panel);border-top:1px solid var(--line);padding:14px 18px;
+  font-size:var(--micro);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+#shell .links button{font-size:var(--micro);letter-spacing:.12em;text-transform:uppercase;min-height:40px;padding:0 6px}
+.available:first-letter{color:var(--ink)}
+
+/* headlines: huge uppercase, left aligned */
+.headline{text-align:left;max-width:1080px;margin:56px auto 34px;padding:0 22px;
+  font-size:clamp(34px,5.2vw,56px);font-weight:800;line-height:1.02;text-transform:uppercase;color:var(--ink)}
+.headline span{display:block;font-size:var(--micro);font-weight:400;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--grey);margin-top:14px;opacity:1}
+
+/* home stage */
+.stage{position:relative;min-height:calc(100svh - 150px);display:grid;
+  grid-template-columns:minmax(260px,340px) 1fr;align-items:center;overflow:hidden;padding:10px 0 74px}
+.stage-info{padding:0 10px 0 34px;z-index:2}
+.stage-info h1{font-size:clamp(36px,4.4vw,56px);font-weight:800;line-height:1.02;
+  text-transform:uppercase;margin:16px 0 20px;color:var(--ink)}
+.ruler{display:flex;gap:7px;margin:0 0 22px}
+.ruler i{width:1px;height:9px;background:#C9C9C4}
+.ruler i:nth-child(6n+1){height:15px;background:var(--grey)}
+.params{margin:0;border-top:1px solid var(--line)}
+.params>div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.params dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);padding-top:3px}
+.params dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.stage-position{font-size:13px;line-height:1.7;color:#555550;margin:20px 0 14px}
+.stage-open{font-size:var(--micro);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:40px}
+.stage-viewport{overflow:hidden;cursor:grab;outline-offset:-2px}
+.stage-viewport:active{cursor:grabbing}
+.stage-track{display:flex;gap:56px;transition:transform .8s cubic-bezier(.22,.8,.24,1);will-change:transform}
+.stage-slide{flex:0 0 min(620px,62%);margin:0;opacity:.32;transform:scale(.94);
+  transition:opacity .8s,transform .8s}
+.stage-slide.active{opacity:1;transform:scale(1)}
+.stage-slide img{width:100%;height:min(58svh,560px);object-fit:cover;display:block;background:#E9E9E4}
+.stage-slide figcaption{display:flex;gap:14px;padding:12px 2px 0;font-size:var(--micro);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+.stage-slide figcaption span{color:var(--ink)}
+.stage-count{position:absolute;top:6px;right:22px;background:var(--panel);border:1px solid var(--line);
+  padding:10px 14px;font-size:var(--micro);letter-spacing:.18em}
+.stage-bar{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:30px;padding:6px 22px}
+.stage-bar a{font-size:var(--micro);letter-spacing:.16em;text-transform:uppercase;
+  display:inline-flex;align-items:center;min-height:44px}
+.stage-bar a:hover{text-decoration:underline;text-underline-offset:5px}
+.stage-nav{margin-left:auto;display:flex;gap:6px}
+.stage-nav button{width:44px;height:44px;border:1px solid var(--line);background:#fff;font-size:17px}
+.stage-nav button:disabled{opacity:.3;cursor:default}
+
+/* works gallery */
+.controls{justify-content:flex-start;max-width:1080px;margin:0 auto 26px;padding:0 22px}
+#shell .controls button,#work-sort{border:1px solid var(--line);border-radius:0;background:transparent;
+  font-size:var(--micro);letter-spacing:.14em;text-transform:uppercase;min-height:40px;padding:0 14px;color:var(--ink)}
+#shell .controls .active{background:var(--ink);color:#fff}
+#work-count{font-size:var(--micro);letter-spacing:.14em;color:var(--grey)}
+#shell .gallery #project-grid{max-width:1080px;margin:auto;gap:44px 22px;padding:0 22px 90px}
+.poster{border-radius:0;background:#E9E9E4}
+.poster i{border-radius:0;background:var(--ink)}
+#shell .project-card{font-size:19px;font-weight:700;text-transform:uppercase;line-height:1.25}
+#shell .gallery small{font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--grey);text-transform:none}
+#shell .gallery .award-label{color:var(--ink);font-size:12px;border-top:1px solid var(--line);padding-top:7px;margin-top:9px}
+
+/* copywriting + services */
+.copy-wrap,.services{max-width:1080px}
+.copy-intro{text-align:left;font-size:var(--micro);letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+.copy-card,.service-grid article{background:var(--panel);border:1px solid var(--line);border-radius:0;box-shadow:none}
+.copy-tag{background:none;border:1px solid var(--line);border-radius:0;color:var(--grey);
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.copy-card h2{color:var(--ink);font-size:23px;font-weight:800;line-height:1.25}
+.copy-card p,.service-grid p{color:#555550}
+.copy-card .copy-stats{color:var(--ink);font-size:var(--micro);letter-spacing:.14em;text-transform:uppercase}
+.copy-more{color:var(--grey);font-size:13px;text-align:left}
+.services{text-align:left}
+.services h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;text-transform:uppercase;color:var(--ink)}
+.service-grid h3{color:var(--ink);text-transform:uppercase;font-size:15px;letter-spacing:.04em}
+.service-note{color:var(--ink);font-size:var(--micro);letter-spacing:.16em;text-transform:uppercase}
+
+/* about */
+.bio>p{color:#333330;text-align:left;max-width:640px;font-size:17px}
+.center p{color:#333330}
+.petal{display:none}
+.bio .center{width:auto}
+#career{text-align:left}
+#career h2{font-weight:800;text-transform:uppercase;font-size:30px;color:var(--ink)}
+.roles details,.edu{background:var(--panel);border:1px solid var(--line);border-radius:0;color:#333330}
+#shell .cv-links a{background:var(--ink);border-radius:0;font-size:var(--micro);
+  letter-spacing:.14em;text-transform:uppercase;min-height:40px;display:inline-flex;align-items:center}
+
+/* contact */
+.thread{border:1px solid var(--line);border-radius:0;box-shadow:none}
+.who{background:#fff;border-bottom:1px solid var(--line);color:var(--ink)}
+.who .petal{display:none}
+#shell .chat p{background:#EFEFEB;color:var(--ink);border-radius:14px}
+#shell .chat p.out{background:var(--ink)!important}
+#shell .send{background:var(--ink)!important}
+#shell .chat small{color:var(--grey)}
+
+/* dialog */
+body #project-dialog{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)}
+body #project-dialog :is(.dialog-top,.dialog-bottom,.slide-toolbar,.dialog-sections section,button){
+  background:#fff!important;border-color:var(--line)!important;color:var(--ink)!important}
+body #project-dialog :is(h2,h3,p,span,a,strong){color:var(--ink)!important}
+body #project-dialog .dialog-meta{color:#555550!important}
+body #toast{background:var(--ink)!important;border-radius:0}
+
+@media(max-width:850px){
+  .stage{grid-template-columns:1fr;align-items:start;padding-top:4px}
+  .stage-info{padding:6px 22px 8px;order:1}
+  .stage-info h1{font-size:clamp(32px,9vw,44px);margin:10px 0 14px}
+  .params>div{grid-template-columns:96px 1fr;padding:7px 0}
+  .stage-position{margin:14px 0 4px}
+  .stage-viewport{order:2;margin-top:14px}
+  .stage-slide{flex-basis:78%}
+  .stage-slide img{height:42svh}
+  .stage-track{gap:22px}
+  .stage-count{top:auto;bottom:64px;right:14px}
+  .stage-bar{gap:18px;padding:4px 14px}
+  .headline{margin:36px auto 26px}
+}
+@media(max-width:600px){
+  .bar{padding:10px}
+  #shell .menu{gap:10px;padding:8px 10px}
+  #shell .menu a{font-size:10px;padding:4px 1px}
+  .tools{margin:0}
+  .stage-info{padding-left:18px;padding-right:18px}
+  .stage-slide{flex-basis:82%}
+  .foot{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-track,.stage-slide{transition:none}
+}
+.copy-intro-2{margin-top:52px}
+.copy-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:850px){.copy-grid-2{grid-template-columns:1fr}}
+/* overrides against legacy plum theme */
+html:root,body{--ink:#141414;--muted:#8B8B86;--blue:#141414;color:#141414!important}
+#shell,#shell .headline,#shell .copy-card h2,#shell .services h2,#shell .service-grid h3,
+#shell .stage-info h1,#shell .params dd,#shell .project-card{color:#141414!important}
+#shell .copy-card h2{font-size:23px!important}
+#shell .menu{align-items:center;min-height:52px}
+#shell .menu a{align-items:center}
+#shell .foot{flex-wrap:nowrap}
+#shell .foot .links{flex-wrap:nowrap}
+@media(max-width:850px){#shell .foot{flex-wrap:wrap}}
+#shell .menu a.on{color:#141414!important;background:none!important}
+#shell .headline span{color:#8B8B86!important}
+#shell #work-sort{background:#fff!important;color:#141414!important;border-color:#E4E4E0!important}
+#shell .who{background:#fff!important;color:#141414!important}
+#shell #plus{background:#EFEFEB!important;color:#141414!important}
+#shell .thread input{border-color:#E4E4E0!important;color:#141414!important}
+#shell input::placeholder{color:#8B8B86!important}
+#shell .available,#shell .foot .links button{color:#555550!important}
+#shell .gallery .project-card{justify-self:stretch;width:100%!important}
+#shell .foot .links{gap:4px}
+#shell .foot .links button{padding:0 4px;white-space:nowrap}
+
+/* ===== v2: Becane air + Mike Matas archive discipline ===== */
+:root{--bg:#FAFAF8;--ink:#161616;--grey:#8A8A86;--faint:#B8B8B3;--panel:transparent;--line:#E6E6E1}
+body:has(#shell),#shell{background:var(--bg)!important}
+#shell{font-weight:400;letter-spacing:0}
+.micro{text-transform:none;letter-spacing:.08em;font-size:11px;color:var(--grey)}
+
+/* compressed navigation: small grey text, no blocks */
+.bar{padding:18px 28px 8px}
+#shell .menu{background:transparent;border:0;padding:0;gap:20px;min-height:44px}
+#shell .menu .logo{font:650 15px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+#shell .menu a{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--grey);padding:0 2px}
+#shell .menu a sup{display:none}
+#shell .menu a.on,#shell .menu a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tools{gap:18px}
+.tools time,#shell #lang{background:transparent;border:0;color:var(--grey);font-size:11px;letter-spacing:.04em;text-transform:none;padding:0}
+#shell #lang:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+/* every former black block becomes a quiet text link */
+#shell .black,#shell .cv-links a{background:transparent!important;color:var(--grey)!important;border:0!important;
+  font-size:12px;letter-spacing:.02em;text-transform:none;padding:0 2px;min-height:44px;
+  display:inline-flex;align-items:center;text-decoration:none}
+#shell .black:hover,#shell .cv-links a:hover{color:var(--ink)!important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.foot{background:transparent;border-top:1px solid var(--line);color:var(--grey);
+  font-size:11px;letter-spacing:.03em;text-transform:none;padding:10px 28px}
+#shell .available{color:var(--grey)!important}
+#shell .foot .links button{color:var(--grey)!important;font-size:11px;letter-spacing:.03em;text-transform:none}
+#shell .foot .links button:hover{color:var(--ink)!important}
+
+/* quieter headlines: hierarchy by grey and weight */
+.headline{font-size:clamp(28px,3.6vw,42px);font-weight:650;text-transform:none;letter-spacing:-.01em;
+  margin:64px auto 40px}
+.headline span{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--grey);margin-top:12px}
+
+/* home: time shelf + specimen label */
+.stage{grid-template-columns:minmax(250px,320px) 1fr;min-height:calc(100svh - 150px);padding-bottom:64px}
+.stage-info{padding-left:42px;align-self:start;padding-top:6vh}
+.stage-identity{font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 44px}
+.stage-info .micro{margin-bottom:10px}
+.stage-info h1{font-size:clamp(24px,2.6vw,34px);font-weight:650;line-height:1.18;text-transform:none;
+  letter-spacing:-.01em;margin:0 0 22px}
+.ruler{opacity:.55;margin-bottom:18px}
+.params{border-top:0}
+.params>div{grid-template-columns:88px 1fr;gap:14px;padding:5px 0;border-bottom:0}
+.params dt{font-size:11px;letter-spacing:.02em;text-transform:none;color:var(--grey);padding-top:2px}
+.params dd{font-size:13px;line-height:1.55;color:#3A3A38}
+.params>div:first-child dd{color:var(--grey)}
+.stage-position{font-size:12.5px;color:var(--grey);line-height:1.75;margin:26px 0 8px}
+.stage-open{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--grey);text-decoration:none}
+.stage-open:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.stage-viewport{align-self:end}
+.stage-track{align-items:flex-end;gap:72px;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.stage-slide{opacity:.16;transform:scale(.92);transform-origin:bottom center;
+  transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.stage-slide.active{opacity:1;transform:scale(1)}
+.stage-slide img{height:min(56svh,540px);object-fit:contain;background:transparent}
+.stage-slide figcaption{letter-spacing:.04em;text-transform:none;font-size:11px;padding-top:14px}
+.stage-count{background:transparent;border:0;color:var(--grey);top:2px;right:28px;padding:8px 0}
+.stage-bar{background:transparent;border-top:1px solid var(--line);padding:2px 28px}
+.stage-bar a{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--grey)}
+.stage-bar a:hover{color:var(--ink)}
+.stage-dots{display:flex;gap:7px;margin-left:auto;align-items:center}
+.stage-dots i{width:4px;height:4px;border-radius:50%;background:var(--faint);display:block}
+.stage-dots i.on{background:var(--ink)}
+.stage-nav{margin-left:14px}
+.stage-nav button{width:44px;height:44px;border:0;background:transparent;color:var(--grey);font-size:15px}
+.stage-nav button:hover:not(:disabled){color:var(--ink)}
+
+/* works: specimen shelf, no cards */
+.controls{margin-bottom:34px}
+#shell .controls button,#work-sort{border:0;background:transparent!important;color:var(--grey)!important;
+  font-size:12px;letter-spacing:.02em;text-transform:none;padding:0 10px}
+#shell .controls button:hover{color:var(--ink)!important;text-decoration:underline;text-underline-offset:5px}
+#shell .controls .active{background:transparent;color:var(--ink)!important;text-decoration:underline;text-underline-offset:5px}
+#shell .gallery #project-grid{gap:64px 36px}
+.poster{background:transparent;aspect-ratio:4/3}
+.poster img{object-fit:contain}
+.poster i{display:none}
+.project-card:hover img{transform:none}
+#shell .project-card{font-size:15px;font-weight:650;text-transform:none;letter-spacing:0}
+#shell .gallery small{font-size:12px;color:var(--grey)}
+#shell .gallery .award-label{color:var(--grey);border-top:0;padding-top:2px;margin-top:4px;font-size:12px}
+
+/* writing: representative line as hero, no card feel */
+.copy-intro{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--grey);margin-bottom:8px}
+.copy-grid{gap:0 44px}
+.copy-card{background:transparent;border:0;border-top:1px solid var(--line);padding:30px 0 34px;gap:14px}
+.copy-tag{border:0;padding:0;font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--faint)}
+#shell .copy-card h2{font-size:clamp(24px,2.4vw,32px)!important;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.copy-card p{color:#555550;font-size:14px;line-height:1.75}
+.copy-card .copy-stats{font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--grey)}
+.copy-card .black{align-self:flex-start}
+.copy-more{margin-top:44px}
+
+/* services / about / contact: label rows, hairlines only */
+.services h2{font-size:clamp(24px,3vw,34px);font-weight:650;text-transform:none}
+.service-grid{gap:0 36px}
+.service-grid article{background:transparent;border:0;border-top:1px solid var(--line);padding:22px 0 26px}
+.service-grid h3{font-size:14px;font-weight:650;text-transform:none;letter-spacing:0}
+.service-grid p{color:#555550;font-size:13.5px;line-height:1.7}
+.service-note{font-size:11.5px;letter-spacing:.03em;text-transform:none;color:var(--grey)}
+.roles details,.edu{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+#career h2{font-size:24px;font-weight:650;text-transform:none}
+.thread{border:0;box-shadow:none;background:transparent}
+.who{background:transparent;border-bottom:1px solid var(--line);color:var(--grey)}
+#shell .chat p{background:#F0F0EC;border-radius:14px}
+#shell .chat p.out{background:#E4E4DF!important;color:var(--ink)}
+#shell .send{background:transparent!important;color:var(--grey);border:1px solid var(--line)}
+#shell .send:hover{color:var(--ink);border-color:var(--grey)}
+#shell #plus{background:transparent!important;color:var(--grey)}
+
+/* dialog: thin-line controls, archive label */
+body #project-dialog{background:var(--bg)!important}
+body #project-dialog :is(.dialog-top,.dialog-bottom,.slide-toolbar){background:transparent!important;
+  border-color:var(--line)!important;color:var(--grey)!important}
+body #project-dialog .dialog-sections section{background:transparent!important;border-color:var(--line)!important}
+body #project-dialog button{background:transparent!important;border:0!important;color:var(--grey)!important;
+  min-height:44px;padding:0 10px}
+body #project-dialog button:hover:not(:disabled){color:var(--ink)!important;text-decoration:underline;text-underline-offset:5px}
+body #project-dialog .dialog-close{font-size:13px}
+body #project-dialog .traffic{display:none}
+body #project-dialog .dialog-hero h2{font-weight:650;letter-spacing:-.01em}
+body #project-dialog .dialog-meta{color:var(--grey)!important;font-size:13px;line-height:1.8}
+body #project-dialog .dialog-meta strong{color:#555550!important;font-weight:500}
+body #project-dialog .project-art{background:transparent}
+body #project-dialog .project-art img{object-fit:contain}
+body #toast{background:var(--ink)!important}
+
+@media(max-width:850px){
+  .bar{padding:14px 18px 4px}
+  .stage-info{padding:10px 22px 4px}
+  .stage-identity{margin-bottom:26px}
+  .stage-info h1{font-size:clamp(24px,7vw,32px)}
+  .stage-slide{flex-basis:80%}
+  .stage-slide img{height:40svh}
+  .stage-track{gap:30px}
+  .stage-count{bottom:58px;right:18px}
+  .stage-bar{padding:2px 18px;gap:16px}
+  .headline{margin:44px auto 30px}
+  .copy-card{padding:24px 0 28px}
+}
+@media(max-width:600px){
+  #shell .menu{gap:13px}
+  #shell .menu a{font-size:11.5px}
+  .tools{gap:12px}
+  .tools time{display:none}
+  .foot{padding:10px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-track,.stage-slide,.scene{transition:none;animation:none}
+}
+
+/* ===== v2.1: native 16:9 frames + unified mat mounting =====
+   PPT pages are never cropped to square. Colour is unified only at the
+   presentation layer: same pale mat, same frame size, hairline, even
+   margins, plus a very light filter the owner can veto:
+   saturate(.96) contrast(.98). Original image files are untouched. */
+:root{--mat:#F1F1ED}
+.stage-slide{flex-basis:min(780px,72%)}
+.stage-slide .mat,.stage-slide{background:var(--mat);padding:20px 20px 6px;box-sizing:border-box}
+.stage-slide img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--mat);
+  filter:saturate(.96) contrast(.98)}
+.stage-slide figcaption{padding:14px 0 10px}
+#shell .gallery #project-grid{gap:72px 40px}
+#shell .project-card .cover-shell{background:var(--mat);border:1px solid var(--line);
+  border-radius:0;box-shadow:none;backdrop-filter:none;padding:16px 16px 20px}
+#shell .project-card:hover .cover-shell{transform:none;box-shadow:none}
+#shell .window-bar{background:transparent;border-bottom:0;color:var(--grey);
+  padding:0 0 12px;font-size:10px;letter-spacing:.08em}
+#shell .window-bar .traffic{display:none}
+#shell .project-art{height:auto;aspect-ratio:16/9;padding:0;background:transparent!important}
+#shell .project-art:after{display:none}
+#shell .project-art img{object-fit:contain;background:var(--mat);filter:saturate(.96) contrast(.98)}
+#shell .project-info{padding:18px 0 0}
+#shell .project-award{padding:0}
+.poster{aspect-ratio:16/9;background:var(--mat);padding:14px;box-sizing:border-box}
+.poster img{object-fit:contain;filter:saturate(.96) contrast(.98)}
+body #project-dialog .slide-track{background:var(--mat)!important;border-radius:0}
+body #project-dialog .slide-page{background:var(--mat)!important;padding:22px;box-sizing:border-box}
+body #project-dialog .slide-page img{object-fit:contain;filter:saturate(.96) contrast(.98)}
+body #project-dialog .project-art{background:var(--mat);padding:20px;box-sizing:border-box}
+body #project-dialog .project-art img{filter:saturate(.96) contrast(.98)}
+@media(max-width:850px){
+  .stage-slide{flex-basis:84%}
+  .stage-slide{padding:14px 14px 4px}
+  .stage-slide img{height:auto}
+  #shell .project-card .cover-shell{padding:12px 12px 16px}
+  body #project-dialog .slide-page{padding:12px}
+}
+
+#shell .gallery #project-grid .project-card{max-width:none;width:100%}
+#shell .project-art{width:100%}
+#shell .project-art img{width:100%;height:100%}
+
+#shell .available{border:0;background:transparent}
+#shell .who{border-bottom:1px solid var(--line)!important;background:transparent!important}
+.stage-track{width:100%}
+@media(max-width:850px){
+  .stage{min-height:0;padding-bottom:56px}
+  .stage-info{padding-top:14px}
+  .stage-identity{margin-bottom:18px;font-size:14px}
+  .ruler{display:none}
+  .params>div{grid-template-columns:76px 1fr;padding:3px 0}
+  .params dd{font-size:12.5px}
+  .stage-position{margin:14px 0 2px;font-size:12px}
+  .stage-viewport{margin-top:16px}
+  .stage-slide{flex:0 0 84%}
+  .stage-bar a{white-space:nowrap;font-size:11.5px}
+  .stage-dots{gap:5px}
+}
+
+/* ===== v2.2: pure white ground + restrained bright-yellow accents =====
+   Accent chosen: #FFD400. Used only for index numbers, ruler highlight,
+   hover underlines, active dot and small data marks. No yellow blocks. */
+:root{--bg:#FFFFFF;--mat:#F4F4F2;--accent:#FFD400}
+body:has(#shell),#shell{background:#FFFFFF!important}
+.stage-viewport,.stage-info{min-width:0}
+.stage-info .micro span,#stage-num{color:var(--ink);box-shadow:inset 0 -6px 0 var(--accent)}
+.ruler i:nth-child(6n+1){background:var(--accent);height:15px}
+.stage-slide figcaption span{color:var(--ink);box-shadow:inset 0 -6px 0 var(--accent);padding:0 2px}
+.stage-dots i.on{background:var(--accent);box-shadow:0 0 0 1px #E8C400}
+#shell .menu a.on{text-decoration-color:var(--accent);text-decoration-thickness:3px}
+#shell .menu a:hover,#shell .black:hover,#shell .cv-links a:hover,.stage-open:hover,
+#shell .controls button:hover{ text-decoration-color:var(--accent);text-decoration-thickness:3px}
+#shell .controls .active{text-decoration-color:var(--accent);text-decoration-thickness:3px}
+.copy-card .copy-stats{color:#555550}
+.copy-card .copy-stats::before{content:"";display:inline-block;width:7px;height:7px;
+  background:var(--accent);margin-right:9px;vertical-align:1px}
+.copy-tag::before{content:"";display:inline-block;width:14px;height:3px;background:var(--accent);
+  margin-right:8px;vertical-align:middle}
+#shell .gallery .award-label{box-shadow:inset 0 -5px 0 rgba(255,212,0,.55);display:inline-block}
+.service-grid h3::before{content:"";display:inline-block;width:7px;height:7px;background:var(--accent);
+  margin-right:9px;vertical-align:2px}
+.stage-bar a:hover{text-decoration-color:var(--accent);text-decoration-thickness:3px}
+
+@media(max-width:850px){
+  .stage{grid-template-columns:1fr;align-items:start}
+  .stage-info{align-self:start;padding-top:14px}
+  .stage-viewport{align-self:stretch;width:100%}
+}
+#shell .gallery .award-label{box-shadow:none}
+#shell .gallery .award-label::before{content:"";display:inline-block;width:7px;height:7px;background:var(--accent);margin-right:8px}
