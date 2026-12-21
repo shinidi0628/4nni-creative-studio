@@ -635,3 +635,24 @@ body:has(#shell),#shell{background:#FFFFFF!important}
 .wechat-item .phone-label{margin-top:18px}
 .wechat-item .exhibit-plaque{margin-top:16px}
 .wechat-item .exhibit-plaque{max-width:none;width:100%}
+
+/* v6: real Xiaohongshu image carousels (all post images, swipe + dots +
+   arrows); video notes use <video poster> with cover + play badge */
+.phone-media{position:relative;flex:1;display:flex;min-height:0}
+.phone-media .phone-carousel{flex:1}
+#shell .phone-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:30px;height:30px;border-radius:50%;border:1px solid rgba(20,20,20,.08);
+  background:rgba(255,255,255,.88);color:#141414;font-size:19px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;padding:0 0 2px;
+  box-shadow:0 3px 12px rgba(20,20,20,.16);transition:opacity .25s,background .25s}
+#shell .phone-arrow:hover{background:var(--accent)}
+.phone-prev{left:8px}.phone-next{right:8px}
+#shell .phone-arrow:disabled{opacity:.22;pointer-events:none}
+.phone-video{padding:0;background:#141414;position:relative;cursor:pointer}
+.phone-video video{width:100%;height:100%;object-fit:cover;display:block}
+.phone-carousel-single{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#shell .phone-arrow{transition:none}}
+
+.watch-hint{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:4px 10px;border-radius:999px}
+.scope-cover{position:relative;display:block}
+.scope-cover img{width:100%;height:100%;object-fit:cover;display:block}

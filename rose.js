@@ -10,22 +10,20 @@ const home='<section class="stage" aria-label="'+tr('精选项目','Selected pro
 const about='<div class="bio">'+center+'<p>'+$('.about-copy .lead').textContent+'</p><a class="black" href="#career">'+tr('向下浏览','Scroll')+' ↓</a></div><div id="career"><h2>'+tr('我的经历','My experience')+'</h2><div class="roles">'+experiences.map((e,i)=>'<details><summary>'+e.role[zh?0:1]+' <small>'+e.date+'</small><br>@ '+(zh?['广州云智达创科技有限公司','广州梓懿信息科技有限公司','广东广播电视台 · DV现场','PGAC 平面艺术与摄影社'][i]:typeof e.company==='function'?e.company():e.company)+'</summary><p>'+e.text[zh?0:1]+'</p></details>').join('')+'</div><h2>'+tr('教育与技能','Education & skills')+'</h2><div class="edu">'+$('.education').innerHTML.replace(/<summary[\s\S]*?<\/summary>/,'')+'</div></div>';
 
 const copyPosts=[
-{title:'要是所有出差都是吃喝看球就好了',en:'If Every Business Trip Were Food, Drinks and Football',cover:'xhs-swisse-1.jpg',id:'6a5e2ade0000000006013189',likes:602,saves:62,comments:337,stats:'602 赞 · 62 藏 · 337 评',statsEn:'602 likes · 62 saves · 337 comments',note:'跟拍视角看世界杯，熬夜场景自然带出营养支持；评论抽奖 + 选题征集。',noteEn:'A behind-the-scenes World Cup viewing story that turns late-night matches into a natural product moment, with a comment giveaway and topic call-out.'},
-{title:'@所有人！看看你们的旅行美图',en:'Show Us Your Travel Photos',cover:'xhs-swisse-2.jpg',id:'6a66e784000000001f01c6e6',likes:445,saves:38,comments:190,stats:'445 赞 · 38 藏 · 190 评',statsEn:'445 likes · 38 saves · 190 comments',note:'UGC 带图评论征集，把品牌笔记变成用户晒图场。',noteEn:'A UGC photo call-out that turns a brand post into a user-content moment.'},
-{title:'7月，带大家看看南半球的雪',en:'July Snow in the Southern Hemisphere',cover:'xhs-swisse-3.jpg',id:'6a68a791000000000c0148f4',likes:292,saves:33,comments:214,stats:'292 赞 · 33 藏 · 214 评',statsEn:'292 likes · 33 saves · 214 comments',note:'南美跟拍系列收官，串联三站行程与分层抽奖。',noteEn:'The South America series finale, tying three stops together with a tiered giveaway.'}];
+{title:'要是所有出差都是吃喝看球就好了',en:'If Every Business Trip Were Food, Drinks and Football',cover:'xhs-swisse-1.jpg',images:['xhs-swisse-1.jpg','xhs-swisse-1-2.jpg','xhs-swisse-1-3.jpg','xhs-swisse-1-4.jpg'],id:'6a5e2ade0000000006013189',likes:602,saves:62,comments:337,stats:'602 赞 · 62 藏 · 337 评',statsEn:'602 likes · 62 saves · 337 comments',note:'跟拍视角看世界杯，熬夜场景自然带出营养支持；评论抽奖 + 选题征集。',noteEn:'A behind-the-scenes World Cup viewing story that turns late-night matches into a natural product moment, with a comment giveaway and topic call-out.'},
+{title:'@所有人！看看你们的旅行美图',en:'Show Us Your Travel Photos',cover:'xhs-swisse-2.jpg',images:['xhs-swisse-2.jpg','xhs-swisse-2-2.jpg','xhs-swisse-2-3.jpg','xhs-swisse-2-4.jpg','xhs-swisse-2-5.jpg','xhs-swisse-2-6.jpg','xhs-swisse-2-7.jpg'],id:'6a66e784000000001f01c6e6',likes:445,saves:38,comments:190,stats:'445 赞 · 38 藏 · 190 评',statsEn:'445 likes · 38 saves · 190 comments',note:'UGC 带图评论征集，把品牌笔记变成用户晒图场。',noteEn:'A UGC photo call-out that turns a brand post into a user-content moment.'},
+{title:'7月，带大家看看南半球的雪',en:'July Snow in the Southern Hemisphere',cover:'xhs-swisse-3.jpg',images:['xhs-swisse-3.jpg','xhs-swisse-3-2.jpg','xhs-swisse-3-3.jpg','xhs-swisse-3-4.jpg','xhs-swisse-3-5.jpg','xhs-swisse-3-6.jpg','xhs-swisse-3-7.jpg'],id:'6a68a791000000000c0148f4',likes:292,saves:33,comments:214,stats:'292 赞 · 33 藏 · 214 评',statsEn:'292 likes · 33 saves · 214 comments',note:'南美跟拍系列收官，串联三站行程与分层抽奖。',noteEn:'The South America series finale, tying three stops together with a tiered giveaway.'}];
 /* Phone-frame shelf (Mike Matas device presentation). Swisse phones open
    on the real Xiaohongshu cover image, then content and engagement pages,
    swipeable inside the frame. */
 const phoneBar=app=>'<div class="phone-status"><span>9:41</span><i></i><span class="phone-sig">●●●○</span></div><div class="phone-appbar"><span class="phone-back">‹</span><strong>'+app+'</strong><span class="phone-follow">'+tr('关注','Follow')+'</span></div>';
 const phoneDots=n=>'<div class="phone-dots">'+Array.from({length:n},(_,i)=>'<button type="button" data-dot="'+i+'" aria-label="'+tr('第','Page ')+(i+1)+tr('页','')+'"></button>').join('')+'</div>';
+const phoneArrows=()=>'<button type="button" class="phone-arrow phone-prev" aria-label="'+tr('上一张','Previous image')+'">‹</button><button type="button" class="phone-arrow phone-next" aria-label="'+tr('下一张','Next image')+'">›</button>';
 function xhsPhone(p,i){
- const title=tr(p.title,p.en),note=tr(p.note,p.noteEn),stats=tr(p.stats,p.statsEn);
- const slides=[
-  '<div class="phone-slide phone-cover-img"><img src="'+p.cover+'" alt="'+title+'"></div>',
-  '<div class="phone-slide phone-body"><h4>'+title+'</h4><p>'+note+'</p><p class="phone-tags">#Swisse #'+tr('花儿与少年','DivasHitTheRoad')+' #'+tr('旅行日记','TravelDiary')+'</p></div>',
-  '<div class="phone-slide phone-stats"><small>'+tr('互动数据','ENGAGEMENT')+'</small><strong>'+stats+'</strong><p>'+note+'</p></div>'];
+ const title=tr(p.title,p.en),note=tr(p.note,p.noteEn);
+ const slides=p.images.map((src,j)=>'<div class="phone-slide phone-cover-img"><img src="'+src+'" alt="'+title+' '+(j+1)+' / '+p.images.length+'" loading="'+(j?'lazy':'eager')+'"></div>');
  return '<article class="phone-item"><div class="phone"><div class="phone-screen">'+phoneBar('Swisse '+tr('斯维诗',''))+
- '<div class="phone-carousel" tabindex="0" aria-label="'+title+'">'+slides.join('')+'</div>'+phoneDots(3)+
+ '<div class="phone-media"><div class="phone-carousel" tabindex="0" aria-label="'+title+'">'+slides.join('')+'</div>'+phoneArrows()+'</div>'+phoneDots(p.images.length)+
  '<div class="phone-actions"><span>♡ '+p.likes+'</span><span>☆ '+p.saves+'</span><span>💬 '+p.comments+'</span><span class="phone-share">↗</span></div>'+
  '</div></div><div class="phone-label"><p><span>0'+(i+1)+'</span> '+tr('小红书 · 品牌社媒','Xiaohongshu · Brand social')+'</p><h3>'+title+'</h3><small>'+tr('角色：文案创作','Role: copywriter')+' · '+note+'</small><a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/discovery/item/'+p.id+'">'+tr('查看原文','Read the post')+' ↗</a></div>'+plaque('02-A·0'+(i+1),'Swisse × '+tr('花儿与少年','Divas Hit the Road'),tr('小红书图文 · 2026','Xiaohongshu post · 2026'))+'</article>';
 }
@@ -43,12 +41,13 @@ const microPosts=[
 {title:'哇塞这广告也太软了',en:'Wow, This Ad Is So Soft',img:'xhs-scope-6.jpg',id:null,likes:null,note:'留学中介软广的拆解：中介勿扰，越说越扰。',noteEn:'Teardown of study-abroad agency soft ads that never stop messaging.'}];
 function microPhone(p,i){
  const title=tr(p.title,p.en),note=tr(p.note,p.noteEn);
- const slides=[
-  '<div class="phone-slide phone-cover-img scope-cover"><img src="'+p.img+'" alt="'+title+'"><span class="play-badge" aria-hidden="true">▶</span></div>',
-  '<div class="phone-slide phone-body"><h4>'+title+'</h4><p>'+note+'</p><p class="phone-tags">#'+tr('广告显微镜','AdMicroscope')+' #'+tr('防忽悠','ConsumerGuide')+'</p></div>',
-  '<div class="phone-slide phone-stats"><small>'+tr('账号数据','ACCOUNT')+'</small><strong>'+tr('10 篇笔记 · 粉丝 31<br>获赞与收藏 207','10 posts · 31 followers<br>207 likes & saves')+'</strong><p>'+tr('人设定位、自我简介、文案、拍摄剪辑，一人跑通全流程。','Persona, bio, copy, shooting and editing — one person, end to end.')+'</p></div>'];
+ /* Video note: <video> with the real cover as poster. Add p.video (mp4 path)
+    to a microPosts entry and it plays inline; without a file the poster
+    cover + play badge show. */
+ const url=p.id?'https://www.xiaohongshu.com/explore/'+p.id:'https://www.xiaohongshu.com/user/profile/67a58111000000000e01ee96';
+ const slide='<a class="phone-slide phone-video scope-cover" target="_blank" rel="noopener" href="'+url+'" aria-label="'+title+'"><img src="'+p.img+'" alt="'+title+'" loading="lazy"><span class="play-badge" aria-hidden="true">▶</span><span class="watch-hint">'+tr('在小红书观看','Watch on Xiaohongshu')+' ↗</span></a>';
  return '<article class="phone-item"><div class="phone"><div class="phone-screen">'+phoneBar(tr('广告显微镜','Ad Microscope'))+
- '<div class="phone-carousel" tabindex="0" aria-label="'+title+'">'+slides.join('')+'</div>'+phoneDots(3)+
+ '<div class="phone-media"><div class="phone-carousel phone-carousel-single" aria-label="'+title+'">'+slide+'</div></div>'+phoneDots(1)+
  '<div class="phone-actions">'+(p.likes?'<span>♡ '+p.likes+'</span>':'')+'<span>'+tr('视频笔记','Video')+'</span><span class="phone-share">↗</span></div>'+
  '</div></div><div class="phone-label"><p><span>0'+(i+1)+'</span> '+tr('小红书 · 个人作业账号','Xiaohongshu · Coursework account')+'</p><h3>'+title+'</h3><small>'+tr('角色：人设定位 · 简介 · 文案 · 拍摄剪辑','Role: persona · bio · copy · shoot & edit')+' · '+note+'</small><a target="_blank" rel="noopener" href="'+(p.id?'https://www.xiaohongshu.com/explore/'+p.id:'https://www.xiaohongshu.com/user/profile/67a58111000000000e01ee96')+'">'+tr('查看原文','Read the post')+' ↗</a></div>'+plaque('02-B·0'+(i+1),tr('广告显微镜','Ad Microscope'),tr('视频笔记 · 2026','Video note · 2026'))+'</article>';
 }
@@ -102,11 +101,23 @@ if(page==='works'){
  const selected=$('.gallery [data-project="'+CSS.escape(location.hash.slice(1))+'"]');if(selected)selected.scrollIntoView({block:'center'})
  // phone carousels: swipe / dot navigation
  $$('.phone-carousel').forEach(car=>{
-  const dots=[...car.parentElement.querySelectorAll('[data-dot]')];
-  const sync=()=>{const i=Math.round(car.scrollLeft/(car.clientWidth||1));dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
+  const screen=car.closest('.phone-screen'),dots=[...screen.querySelectorAll('[data-dot]')];
+  const prev=screen.querySelector('.phone-prev'),next=screen.querySelector('.phone-next');
+  const count=car.children.length;
+  const go=i=>car.scrollTo({left:Math.max(0,Math.min(count-1,i))*car.clientWidth,behavior:'smooth'});
+  const sync=()=>{const i=Math.round(car.scrollLeft/(car.clientWidth||1));
+   dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+   if(prev)prev.disabled=i<=0;if(next)next.disabled=i>=count-1};
   car.addEventListener('scroll',sync,{passive:true});sync();
-  dots.forEach(d=>d.onclick=()=>car.scrollTo({left:+d.dataset.dot*car.clientWidth,behavior:'smooth'}));
+  dots.forEach(d=>d.onclick=()=>go(+d.dataset.dot));
+  if(prev)prev.onclick=()=>go(Math.round(car.scrollLeft/car.clientWidth)-1);
+  if(next)next.onclick=()=>go(Math.round(car.scrollLeft/car.clientWidth)+1);
  });
+ // video notes: tap poster/badge to play once a video file is attached
+ $$('.phone-video').forEach(box=>{const v=box.querySelector('video'),badge=box.querySelector('.play-badge');
+  if(!v||!v.getAttribute('src'))return;
+  box.onclick=()=>{if(v.paused){v.play();badge.hidden=true}else{v.pause();badge.hidden=false}};
+  v.addEventListener('ended',()=>badge.hidden=false)});
  // work index: anchor jump + scroll-spy with yellow underline
  const indexLinks=$$('.work-index a');
  const goSection=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
